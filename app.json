@@ -1,0 +1,71 @@
+{
+  "expo": {
+    "name": "LiveWallet",
+    "slug": "livewallet",
+    "scheme": "livewallet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F1117"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tech.athernex.livewallet",
+      "infoPlist": {
+        "NSCameraUsageDescription": "LiveWallet uses the camera to scan beneficiary QR codes.",
+        "NSFaceIDUsageDescription": "LiveWallet uses Face ID / Touch ID to verify your identity.",
+        "NSLocationWhenInUseUsageDescription": "LiveWallet captures your location to register aid distribution points.",
+        "NSBluetoothAlwaysUsageDescription": "LiveWallet communicates with the heartbeat sensor over Bluetooth."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F1117"
+      },
+      "package": "tech.athernex.livewallet",
+      "permissions": [
+        "CAMERA",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_CONNECT",
+        "BLUETOOTH_SCAN",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-local-authentication",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "LiveWallet uses your location to register aid distribution points."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "LiveWallet needs camera access to scan QR codes."
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
